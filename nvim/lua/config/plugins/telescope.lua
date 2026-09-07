@@ -12,7 +12,9 @@ return {
         vim.keymap.set("n", "<leader>fp", require("telescope.builtin").find_files)
         vim.keymap.set("n", "<leader>fn", function()
             local opts = require("telescope.themes").get_ivy({
-                cwd = vim.fn.stdpath("config")
+                cwd = vim.fn.stdpath("config"),
+                hidden = true,     -- Shows dotfiles (.config, .gitignore, etc.)
+                no_ignore = true,  -- Shows files hidden by .gitignore
             })
 
             require("telescope.builtin").find_files(opts)
