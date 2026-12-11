@@ -53,6 +53,10 @@ local configs = {
     eslint = {
         capabilities = capabilities,
         on_attach = on_attach   
+    },
+    qmlls = {
+        capabilities = capabilities,
+        on_attach = on_attach   
     }
 }
 
