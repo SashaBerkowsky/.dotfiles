@@ -28,6 +28,7 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
+local browser     = "zen-browser"
 local terminal    = "kitty"
 local fileManager = "dolphin"
 local menu        = "walker -m desktopapplications"
@@ -44,7 +45,7 @@ local menu        = "walker -m desktopapplications"
 --
 hl.on("hyprland.start", function () 
     hl.exec_cmd("walker --gapplication-service")
-    hl.exec_cmd("quickshell")
+    hl.exec_cmd("qs")
 --   hl.exec_cmd(terminal)
 --   hl.exec_cmd("nm-applet")
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
@@ -273,6 +274,7 @@ local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
