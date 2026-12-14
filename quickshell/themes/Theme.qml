@@ -28,6 +28,7 @@ Singleton {
     readonly property color purple:    "#957FB8" // oniViolet
 
     readonly property string fontFamily: "JetbrainsMono Nerd Font Mono"
+    readonly property string iconFontFamily: "Material Symbols Rounded"
 
     readonly property int radius:      12
     readonly property int gapsOut:     20 // keep in sync with hyprland gaps_out
