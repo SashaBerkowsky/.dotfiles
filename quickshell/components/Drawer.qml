@@ -1,6 +1,7 @@
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import Quickshell.Hyprland
 import QtQuick
 import qs.themes
 
@@ -57,6 +58,11 @@ PanelWindow {
     function onCurrentChanged() {
       root.isOpen = DrawerManager.current === root.name
     }
+  }
+
+  Connections {
+    target: Hyprland
+    function onFocusedWorkspaceChanged() { root.isOpen = false }
   }
 
   IpcHandler {
