@@ -113,6 +113,7 @@ Scope {
               Text {
                 anchors.verticalCenter: parent.verticalCenter
                 font.family: Theme.fontFamily
+                font.weight: Theme.fontWeight
                 font.underline: root.isSelected(index)
                 color: rowContent.textColor
                 text: modelData.label

@@ -52,7 +52,7 @@ Row {
   Text {
     anchors.verticalCenter: parent.verticalCenter
     font.family: Theme.fontFamily
-    font.bold: root.shown === null
+    font.weight: root.shown === null ? Font.Bold : Theme.fontWeight
     width: Math.min(implicitWidth, root.maxTitleWidth)
     elide: Text.ElideRight
     color: root.color
