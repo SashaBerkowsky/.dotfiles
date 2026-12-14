@@ -11,11 +11,12 @@ PanelWindow {
   property int drawerWidth: 320
   property int verticalPadding: 24
   property int horizontalPadding: 24
+  property int borderWidth: 1
+  property int flareRadius: Theme.radius
+  property int radius: Theme.radius
 
   readonly property int targetHeight: contentContainer.childrenRect.height + root.verticalPadding
 
-  // 0 = closed, 1 = open. Only the panel inside slides; the window keeps a fixed
-  // size, because resizing a layer surface every frame makes the animation stutter.
   property real progress: root.isOpen ? 1 : 0
   Behavior on progress {
     NumberAnimation {
@@ -24,17 +25,14 @@ PanelWindow {
     }
   }
 
-  // Unmapped when fully closed, so no empty surface is left on screen.
   visible: root.isOpen || root.progress > 0
   color: "transparent"
   exclusiveZone: 0
-  // Matched by a no_anim layer rule in hyprland.lua so Hyprland's own layer
-  // fade doesn't run on top of the slide below.
   WlrLayershell.namespace: "qs-drawer-" + root.name
-  implicitWidth: root.drawerWidth
-  implicitHeight: Math.max(1, root.targetHeight)
 
-  // Clicks only hit the visible part of the panel, not the transparent rest.
+  implicitWidth: root.drawerWidth + root.flareRadius * 2 + Theme.shadowSize * 2
+  implicitHeight: Math.max(1, root.targetHeight + Theme.shadowSize)
+
   mask: Region { item: panel }
 
   IpcHandler {
@@ -46,25 +44,30 @@ PanelWindow {
   }
 
   Item {
-    anchors.fill: parent
-    clip: true
+    id: panel
+    x: Theme.shadowSize
+    y: -(1 - root.progress) * (root.targetHeight + Theme.shadowSize)
+    width: root.drawerWidth + root.flareRadius * 2
+    height: root.targetHeight
 
-    Rectangle {
-      id: panel
-      width: parent.width
-      height: root.targetHeight
-      y: -(1 - root.progress) * root.targetHeight
-      color: Theme.bg
+    layer.enabled: true
+    layer.effect: Shadow {}
 
-      Item {
-        id: contentContainer
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.topMargin: root.verticalPadding / 2
-        anchors.leftMargin: root.horizontalPadding
-        anchors.rightMargin: root.horizontalPadding
-      }
+    DrawerShape {
+      anchors.fill: parent
+      flareRadius: root.flareRadius
+      radius: root.radius
+      borderWidth: root.borderWidth
+    }
+
+    Item {
+      id: contentContainer
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.topMargin: root.verticalPadding / 2
+      anchors.leftMargin: root.flareRadius + root.horizontalPadding
+      anchors.rightMargin: root.flareRadius + root.horizontalPadding
     }
   }
 
