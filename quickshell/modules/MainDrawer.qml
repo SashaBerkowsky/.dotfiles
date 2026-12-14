@@ -23,8 +23,10 @@ Scope {
         foreground: Theme.fg
       }
 
-      Item {
+      Rectangle {
         Layout.fillWidth: true
+        Layout.preferredHeight: 1
+        color: Theme.border
       }
 
       Tray {}
