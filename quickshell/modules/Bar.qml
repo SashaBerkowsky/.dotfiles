@@ -36,10 +36,16 @@ Scope {
         layer.enabled: true
         layer.effect: Shadow {}
 
-        Workspaces {
-          foreground: Theme.fg
+        PowerButton {
+          id: powerButton
           anchors.left: parent.left
           anchors.leftMargin: root.horizontalPadding
+          anchors.verticalCenter: parent.verticalCenter
+        }
+        Workspaces {
+          foreground: Theme.fg
+          anchors.left: powerButton.right
+          anchors.leftMargin: 8
           anchors.verticalCenter: parent.verticalCenter
         }
         ActiveWindow {

@@ -55,8 +55,7 @@ PanelWindow {
   Connections {
     target: DrawerManager
     function onCurrentChanged() {
-      if (DrawerManager.current !== root.name)
-        root.isOpen = false
+      root.isOpen = DrawerManager.current === root.name
     }
   }
 
