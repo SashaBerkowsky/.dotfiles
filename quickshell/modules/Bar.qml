@@ -42,9 +42,15 @@ Scope {
           anchors.leftMargin: root.horizontalPadding
           anchors.verticalCenter: parent.verticalCenter
         }
-        Clock {
+        ActiveWindow {
           anchors.centerIn: parent
           color: Theme.fg
+        }
+        Clock {
+          color: Theme.fg
+          anchors.right: parent.right
+          anchors.rightMargin: root.horizontalPadding
+          anchors.verticalCenter: parent.verticalCenter
         }
       }
     }
