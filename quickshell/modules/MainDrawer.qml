@@ -1,4 +1,5 @@
 import Quickshell 
+import Quickshell.Services.SystemTray
 import QtQuick.Layouts
 import QtQuick
 import qs.components
@@ -8,6 +9,7 @@ Scope {
   Drawer{
     id: root
     name: "mainDrawer"
+    readonly property bool hasTrayItems: SystemTray.items.values.length > 0
     drawerWidth: 600
     anchors {
       top: true
@@ -24,12 +26,17 @@ Scope {
       }
 
       Rectangle {
-        Layout.fillWidth: true
+        visible: root.hasTrayItems
+        Layout.alignment: Qt.AlignHCenter
+        Layout.preferredWidth: tray.implicitWidth
         Layout.preferredHeight: 1
         color: Theme.border
       }
 
-      Tray {}
+      Tray {
+        id: tray
+        visible: root.hasTrayItems
+      }
     }
   }
 }
