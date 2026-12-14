@@ -4,4 +4,5 @@ import QtQuick
 
 Singleton {
   property string current: ""
+  property var popup: null
 }

@@ -8,5 +8,6 @@ Scope {
   Bar{}
   MainDrawer{}
   PowerDrawer{}
+  PopupDismisser{}
 }
 

@@ -37,7 +37,21 @@ PanelWindow {
   color: "transparent"
   exclusiveZone: 0
   WlrLayershell.namespace: "qs-drawer-" + root.name
-  WlrLayershell.keyboardFocus: root.grabsKeyboard && root.isOpen
+  WlrLayershell.layer: WlrLayer.Overlay
+  property bool refocusing: false
+
+  function refocus() {
+    root.refocusing = true
+    refocusTimer.restart()
+  }
+
+  Timer {
+    id: refocusTimer
+    interval: 30
+    onTriggered: root.refocusing = false
+  }
+
+  WlrLayershell.keyboardFocus: root.grabsKeyboard && root.isOpen && !root.refocusing
       ? WlrKeyboardFocus.Exclusive
       : WlrKeyboardFocus.None
 
@@ -47,6 +61,8 @@ PanelWindow {
   mask: Region { item: panel }
 
   onIsOpenChanged: {
+    if (!root.isOpen)
+      DrawerManager.popup?.close()
     if (root.isOpen)
       DrawerManager.current = root.name
     else if (DrawerManager.current === root.name)
@@ -92,6 +108,11 @@ PanelWindow {
       borderWidth: root.borderWidth
     }
 
+    MouseArea {
+      anchors.fill: parent
+      onPressed: DrawerManager.popup?.close()
+    }
+
     FocusScope {
       id: contentContainer
       focus: root.isOpen
@@ -100,6 +121,14 @@ PanelWindow {
                            Qt.Key_Meta, Qt.Key_Super_L, Qt.Key_Super_R, Qt.Key_CapsLock]
         if (modifiers.includes(event.key))
           return
+        if (event.key === Qt.Key_Escape && DrawerManager.popup) {
+          if (DrawerManager.popup.closeInnermost)
+            DrawerManager.popup.closeInnermost()
+          else
+            DrawerManager.popup.close()
+          event.accepted = true
+          return
+        }
         root.isOpen = false
         event.accepted = true
       }
