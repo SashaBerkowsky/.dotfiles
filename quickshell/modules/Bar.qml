@@ -1,9 +1,11 @@
 import Quickshell // for PanelWindow
+import QtQuick
 import qs.components
 import qs.themes
 
 Scope {
   id: root
+  property int barHeight: 30
 
   Variants {
     model: Quickshell.screens
@@ -17,22 +19,33 @@ Scope {
         right: true
       }
 
-      implicitHeight: 30
-      color: Theme.bg
+      implicitHeight: root.barHeight + Theme.shadowSize
+      exclusiveZone: root.barHeight
+      color: "transparent"
+      mask: Region { item: bar }
 
-      Workspaces{
-        foreground: Theme.fg
+      Rectangle {
+        id: bar
+        anchors.top: parent.top
         anchors.left: parent.left
-        anchors.leftMargin: 12
-        anchors.verticalCenter: parent.verticalCenter
-      }
-      Clock {
-        anchors.centerIn: parent
-        anchors.verticalCenter: parent.verticalCenter
-        color: Theme.fg
+        anchors.right: parent.right
+        height: root.barHeight
+        color: Theme.bg
+
+        layer.enabled: true
+        layer.effect: Shadow {}
+
+        Workspaces {
+          foreground: Theme.fg
+          anchors.left: parent.left
+          anchors.leftMargin: 12
+          anchors.verticalCenter: parent.verticalCenter
+        }
+        Clock {
+          anchors.centerIn: parent
+          color: Theme.fg
+        }
       }
     }
   }
-
 }
-

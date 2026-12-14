@@ -26,4 +26,10 @@ Singleton {
     readonly property color orange:    "#FFA066" // surimiOrange
     readonly property color red:       "#E46876" // waveRed
     readonly property color purple:    "#957FB8" // oniViolet
+
+    readonly property int radius:      12
+
+    readonly property color shadow:    "#B0000000"
+    readonly property int shadowSize:  16
+    readonly property int shadowOffset: 3
 }
