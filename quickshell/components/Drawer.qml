@@ -14,13 +14,10 @@ PanelWindow {
   property int borderWidth: 1
   property int flareRadius: Theme.radius
   property int radius: Theme.radius
-  // Take the keyboard while open (for drawers driven by keys, e.g. menus).
   property bool grabsKeyboard: true
 
   readonly property int targetHeight: contentContainer.childrenRect.height + root.verticalPadding
 
-  // Drawers anchored to a screen edge line their body up with the window gap;
-  // the shadow on that side would be off-screen anyway, so no room is reserved.
   readonly property bool edgeLeft: root.anchors.left && !root.anchors.right
   readonly property bool edgeRight: root.anchors.right && !root.anchors.left
   readonly property int edgeInset: Theme.gapsOut - root.flareRadius
@@ -48,7 +45,6 @@ PanelWindow {
 
   mask: Region { item: panel }
 
-  // Only one drawer open at a time: opening this one closes whichever was open.
   onIsOpenChanged: {
     if (root.isOpen)
       DrawerManager.current = root.name
@@ -94,9 +90,6 @@ PanelWindow {
     FocusScope {
       id: contentContainer
       focus: root.isOpen
-      // Keys the content doesn't handle bubble up here and close the drawer
-      // (Esc included). Bare modifiers are ignored so combos like Shift+Tab
-      // still reach the content.
       Keys.onPressed: event => {
         const modifiers = [Qt.Key_Shift, Qt.Key_Control, Qt.Key_Alt, Qt.Key_AltGr,
                            Qt.Key_Meta, Qt.Key_Super_L, Qt.Key_Super_R, Qt.Key_CapsLock]

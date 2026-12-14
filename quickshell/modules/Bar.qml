@@ -1,4 +1,4 @@
-import Quickshell // for PanelWindow
+import Quickshell
 import QtQuick
 import qs.components
 import qs.themes
@@ -6,7 +6,6 @@ import qs.themes
 Scope {
   id: root
   property int barHeight: 30
-  // Lines the left/right content up with the windows' outer gap.
   property int horizontalPadding: Theme.gapsOut
 
   Variants {

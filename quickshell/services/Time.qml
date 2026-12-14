@@ -4,7 +4,6 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 
-// your singletons should always have Singleton as the type
 Singleton {
   id: root
   property string time
