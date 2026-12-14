@@ -29,6 +29,11 @@ Scope {
       left: true
     }
 
+    onVisibleChanged: {
+      if (!root.visible)
+        root.selectedIdx = 0
+    }
+
     function isSelected(idx) {
       return root.selectedIdx === idx
     }
@@ -60,7 +65,6 @@ Scope {
       Keys.onReturnPressed: root.runSelected()
       Keys.onEnterPressed: root.runSelected()
 
-      // One highlight shared by all rows, sliding to the selected one.
       Rectangle {
         width: parent.width
         height: root.rowHeight
@@ -98,7 +102,6 @@ Scope {
                 ColorAnimation { duration: 180 }
               }
 
-              // Material Symbols renders the icon from its ligature name.
               Text {
                 anchors.verticalCenter: parent.verticalCenter
                 font.family: Theme.iconFontFamily
