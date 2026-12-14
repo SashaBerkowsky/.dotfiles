@@ -6,6 +6,8 @@ import qs.themes
 Scope {
   id: root
   property int barHeight: 30
+  // Lines the left/right content up with the windows' outer gap.
+  property int horizontalPadding: Theme.gapsOut
 
   Variants {
     model: Quickshell.screens
@@ -38,7 +40,7 @@ Scope {
         Workspaces {
           foreground: Theme.fg
           anchors.left: parent.left
-          anchors.leftMargin: 12
+          anchors.leftMargin: root.horizontalPadding
           anchors.verticalCenter: parent.verticalCenter
         }
         Clock {
