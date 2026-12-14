@@ -104,8 +104,15 @@ Scope {
               }
 
               Text {
+                property real fill: root.isSelected(index) ? 1 : 0
+                Behavior on fill {
+                  NumberAnimation { duration: 180; easing.type: Easing.OutCubic }
+                }
+
                 anchors.verticalCenter: parent.verticalCenter
                 font.family: Theme.iconFontFamily
+                font.pixelSize: 16
+                font.variableAxes: { "wght": 500, "opsz": 20, "FILL": fill }
                 color: rowContent.textColor
                 text: modelData.icon
               }
