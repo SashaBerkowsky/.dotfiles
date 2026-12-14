@@ -392,6 +392,13 @@ hl.config({
 -- })
 -- overlayLayerRule:set_enabled(false)
 
+-- Quickshell drawers animate themselves; Hyprland's layer fade would fight it.
+hl.layer_rule({
+    name  = "no-anim-qs-drawer",
+    match = { namespace = "^qs-drawer-.*$" },
+    no_anim = true,
+})
+
 -- Hyprland-run windowrule
 hl.window_rule({
     name  = "move-hyprland-run",
