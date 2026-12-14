@@ -6,6 +6,7 @@ import qs.themes
 Row {
   id: root
   property color color: Theme.fg
+  property int maxTitleWidth: 400
 
   readonly property var workspace: Hyprland.focusedWorkspace
   readonly property var toplevel: Hyprland.activeToplevel
@@ -52,6 +53,8 @@ Row {
     anchors.verticalCenter: parent.verticalCenter
     font.family: Theme.fontFamily
     font.bold: root.shown === null
+    width: Math.min(implicitWidth, root.maxTitleWidth)
+    elide: Text.ElideRight
     color: root.color
     text: root.shown !== null ? " " + root.shown.title : Quickshell.env("USER")
   }
