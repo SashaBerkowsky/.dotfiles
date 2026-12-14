@@ -284,6 +284,9 @@ hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("qs ipc call mainDrawer toggle"))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"), {
   description = "Screenshot selected region to clipboard",
 })
+hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd("qs ipc call powerDrawer toggle"), {
+  description = "Open power drawer menu",
+})
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + h",  hl.dsp.focus({ direction = "left" }))
