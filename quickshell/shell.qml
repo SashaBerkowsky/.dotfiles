@@ -7,5 +7,6 @@ import qs.themes
 Scope {
   Bar{}
   MainDrawer{}
+  PowerDrawer{}
 }
 

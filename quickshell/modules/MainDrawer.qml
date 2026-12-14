@@ -6,7 +6,7 @@ import qs.themes
 
 Scope {
   Drawer{
-    id: mainDrawer
+    id: root
     name: "mainDrawer"
     drawerWidth: 600
     anchors {
