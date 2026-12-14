@@ -78,8 +78,7 @@ Scope {
 
       ColumnLayout {
         id: column
-        anchors.left: parent.left
-        anchors.right: parent.right
+        anchors.horizontalCenter: parent.horizontalCenter
         spacing: root.rowSpacing
 
         Repeater {
@@ -91,10 +90,12 @@ Scope {
 
             Layout.fillWidth: true
             Layout.preferredHeight: root.rowHeight
+            implicitWidth: rowContent.implicitWidth
 
             Row {
               id: rowContent
-              anchors.centerIn: parent
+              anchors.left: parent.left
+              anchors.verticalCenter: parent.verticalCenter
               spacing: 6
               property color textColor: root.isSelected(index) ? Theme.fg : Theme.fgDim
 
@@ -120,6 +121,8 @@ Scope {
 
             MouseArea {
               anchors.fill: parent
+              anchors.leftMargin: -column.x
+              anchors.rightMargin: -column.x
               hoverEnabled: true
               onEntered: root.selectedIdx = index
               onClicked: {
