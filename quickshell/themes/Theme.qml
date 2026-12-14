@@ -27,6 +27,8 @@ Singleton {
     readonly property color red:       "#E46876" // waveRed
     readonly property color purple:    "#957FB8" // oniViolet
 
+    readonly property string fontFamily: "JetbrainsMono Nerd Font Mono"
+
     readonly property int radius:      12
 
     readonly property color shadow:    "#B0000000"

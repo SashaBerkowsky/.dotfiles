@@ -1,6 +1,7 @@
 import Quickshell
 import Quickshell.Hyprland
 import QtQuick
+import qs.themes
 
 Row {
   id: root
@@ -13,7 +14,7 @@ Row {
     Text {
       color: root.foreground
       text: modelData.name ?? modelData.id
-      font.family: "JetbrainsMono Nerd Font Mono"
+      font.family: Theme.fontFamily
       font.bold: true
     }
   }
