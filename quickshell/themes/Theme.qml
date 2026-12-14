@@ -30,6 +30,7 @@ Singleton {
     readonly property string fontFamily: "JetbrainsMono Nerd Font Mono"
 
     readonly property int radius:      12
+    readonly property int gapsOut:     20 // keep in sync with hyprland gaps_out
 
     readonly property color shadow:    "#B0000000"
     readonly property int shadowSize:  16
