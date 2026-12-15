@@ -39,7 +39,16 @@ Item {
 
   Keys.onPressed: event => {
     const k = event.key
-    if (k === Qt.Key_Tab || k === Qt.Key_J || k === Qt.Key_Down)
+    const shift = event.modifiers & Qt.ShiftModifier
+    if (shift && (k === Qt.Key_Return || k === Qt.Key_Enter)) {
+      Audio.focusPlayer(Audio.player)
+      DrawerManager.current = ""
+    }
+    else if (shift && k === Qt.Key_H)
+      Audio.cyclePlayer(-1)
+    else if (shift && k === Qt.Key_L)
+      Audio.cyclePlayer(1)
+    else if (k === Qt.Key_Tab || k === Qt.Key_J || k === Qt.Key_Down)
       root.selectedIdx = (root.selectedIdx + 1) % root.rowCount
     else if (k === Qt.Key_Backtab || k === Qt.Key_K || k === Qt.Key_Up)
       root.selectedIdx = (root.selectedIdx - 1 + root.rowCount) % root.rowCount

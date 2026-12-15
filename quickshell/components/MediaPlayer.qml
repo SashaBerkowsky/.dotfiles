@@ -9,6 +9,25 @@ RowLayout {
   readonly property var player: Audio.player
 
   spacing: 12
+  transform: Translate { id: slide }
+
+  property var lastPlayer: null
+
+  onPlayerChanged: {
+    if (root.lastPlayer && root.player && root.lastPlayer !== root.player) {
+      const players = Audio.players
+      switchIn.dir = players.indexOf(root.player) > players.indexOf(root.lastPlayer) ? 1 : -1
+      switchIn.restart()
+    }
+    root.lastPlayer = root.player
+  }
+
+  ParallelAnimation {
+    id: switchIn
+    property int dir: 1
+    NumberAnimation { target: slide; property: "x"; from: 20 * switchIn.dir; to: 0; duration: 240; easing.type: Easing.OutCubic }
+    NumberAnimation { target: root; property: "opacity"; from: 0; to: 1; duration: 240; easing.type: Easing.OutCubic }
+  }
 
   Timer {
     interval: 1000
@@ -20,7 +39,7 @@ RowLayout {
   ClippingRectangle {
     Layout.preferredWidth: 80
     Layout.preferredHeight: 80
-    radius: 8
+    radius: 12
     color: Theme.bgHighlight
 
     Text {
@@ -125,6 +144,39 @@ RowLayout {
         font.weight: Theme.fontWeight
         font.pixelSize: Theme.fontSizeSmall
         font.features: { "tnum": 1 }
+      }
+    }
+
+    Row {
+      Layout.alignment: Qt.AlignHCenter
+      Layout.topMargin: 2
+      visible: Audio.players.length > 1
+      spacing: 4
+
+      Repeater {
+        model: Audio.players
+
+        delegate: Rectangle {
+          id: dot
+          required property var modelData
+          readonly property bool current: modelData === root.player
+
+          anchors.verticalCenter: parent.verticalCenter
+          width: current ? 12 : 6
+          height: 6
+          radius: 3
+          color: current ? Theme.fg : Theme.fgDim
+
+          Behavior on width { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
+          Behavior on color { ColorAnimation { duration: 200 } }
+
+          MouseArea {
+            anchors.fill: parent
+            anchors.margins: -4
+            cursorShape: Qt.PointingHandCursor
+            onClicked: Audio.touch(dot.modelData)
+          }
+        }
       }
     }
   }
