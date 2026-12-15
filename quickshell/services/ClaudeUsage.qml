@@ -4,7 +4,8 @@ import Quickshell.Io
 import QtQuick
 
 // Claude subscription usage, cached by scripts/claude-statusline.sh each time
-// Claude Code redraws its status line.
+// Claude Code redraws its status line, and the signed-in account from
+// `claude auth status`.
 Singleton {
   id: root
 
@@ -15,6 +16,17 @@ Singleton {
   readonly property var session: root.parseWindow(root.data?.five_hour)
   readonly property var weekly: root.parseWindow(root.data?.seven_day)
   readonly property real updatedAt: root.data?.updated_at ?? 0
+
+  // null until `claude auth status` has answered (or when claude is missing).
+  property var auth: null
+  readonly property bool loggedIn: root.auth?.loggedIn === true
+  readonly property bool loggedOut: root.auth !== null && !root.loggedIn
+  readonly property string email: root.auth?.email ?? ""
+  readonly property string plan: {
+    const p = root.auth?.planTier || root.auth?.subscriptionType || ""
+    return p ? p.charAt(0).toUpperCase() + p.slice(1) : ""
+  }
+  readonly property string loginCommand: "claude auth login"
 
   // A window whose reset time has passed has started over at 0%.
   function parseWindow(w) {
@@ -56,6 +68,17 @@ Singleton {
     }
   }
 
+  Process {
+    id: authProc
+    command: ["claude", "auth", "status", "--json"]
+    running: true
+    stdout: StdioCollector {
+      onStreamFinished: {
+        try { root.auth = JSON.parse(this.text) } catch (e) { root.auth = null }
+      }
+    }
+  }
+
   Timer {
     interval: 30000
     running: true
@@ -63,6 +86,7 @@ Singleton {
     onTriggered: {
       root.now = Date.now() / 1000
       file.reload()
+      authProc.running = true
     }
   }
 }
