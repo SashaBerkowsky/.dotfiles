@@ -5,7 +5,11 @@ import qs.themes
 ColumnLayout {
   id: root
 
-  property int cellSize: 32
+  // Height to fill; the day cells grow to fit it (never below 32px).
+  property int targetHeight: 0
+  readonly property int chromeHeight: header.implicitHeight + weekdays.implicitHeight + root.spacing * 2
+  readonly property int cellSize: root.targetHeight > 0
+      ? Math.max(32, Math.floor((root.targetHeight - root.chromeHeight) / 6)) : 32
   property var today: new Date()
   property int viewYear: today.getFullYear()
   property int viewMonth: today.getMonth()
@@ -54,6 +58,7 @@ ColumnLayout {
   }
 
   RowLayout {
+    id: header
     Layout.fillWidth: false
     Layout.preferredWidth: root.cellSize * 7
 
@@ -105,6 +110,7 @@ ColumnLayout {
   }
 
   Row {
+    id: weekdays
     Repeater {
       model: ["S", "M", "T", "W", "T", "F", "S"]
 
@@ -167,7 +173,7 @@ ColumnLayout {
           color: cell.isToday ? Theme.bg : cell.inMonth ? Theme.fg : Theme.fgDim
           font.family: Theme.fontFamily
           font.weight: cell.isToday ? Font.Bold : Theme.fontWeight
-          font.pixelSize: 13
+          font.pixelSize: root.cellSize >= 38 ? Theme.fontSize : 13
         }
 
         HoverHandler { id: dayHover; cursorShape: Qt.PointingHandCursor }
