@@ -4,7 +4,7 @@ set -euo pipefail
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-CONFIG_PROGRAMS=('nvim' 'kitty' 'hypr' 'swaync' 'waybar' 'quickshell')
+CONFIG_PROGRAMS=('nvim' 'kitty' 'hypr' 'swaync' 'waybar' 'quickshell' 'sioyek')
 HOME_PROGRAMS=('tmux' 'zsh')
 
 CLEAN_MODE=false
