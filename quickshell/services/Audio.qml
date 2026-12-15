@@ -13,6 +13,30 @@ Singleton {
   readonly property var sink: Pipewire.defaultAudioSink
   readonly property var source: Pipewire.defaultAudioSource
 
+  readonly property var sinks: Pipewire.nodes.values.filter(n => n.audio && !n.isStream && n.isSink)
+  readonly property var sources: Pipewire.nodes.values.filter(n => n.audio && !n.isStream && !n.isSink)
+
+  function devicesFor(output) {
+    return output ? root.sinks : root.sources
+  }
+
+  function deviceName(node) {
+    return node?.description || node?.nickname || node?.name || "No device"
+  }
+
+  function setDevice(node) {
+    if (!node) return
+    if (node.isSink) Pipewire.preferredDefaultAudioSink = node
+    else Pipewire.preferredDefaultAudioSource = node
+  }
+
+  function cycleDevice(output, step) {
+    const list = root.devicesFor(output)
+    if (list.length < 2) return
+    const i = list.indexOf(output ? root.sink : root.source)
+    root.setDevice(list[((i + step) % list.length + list.length) % list.length])
+  }
+
   readonly property var players: Mpris.players.values
   property var activity: ({})
 
