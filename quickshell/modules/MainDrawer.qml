@@ -16,6 +16,7 @@ Variants {
     onDrawerClosed: {
       calendar.reset()
       audio.reset()
+      side.reset()
     }
     anchors {
       top: true
@@ -33,27 +34,33 @@ Variants {
 
         Calendar {
           id: calendar
-          targetHeight: side.implicitHeight + side.Layout.topMargin
           Layout.alignment: Qt.AlignTop
           Layout.fillWidth: false
         }
 
-        ColumnLayout {
+        DrawerTabs {
           id: side
           Layout.fillWidth: true
           Layout.alignment: Qt.AlignTop
-          Layout.topMargin: 6
           Layout.rightMargin: 8
-          spacing: 12
+          focus: true
+          titles: ["Media", "Claude usage"]
 
           AudioIsland {
             id: audio
-            Layout.fillWidth: true
+            focus: side.currentIndex === 0
           }
 
-          ClaudeUsage {
-            Layout.topMargin: 6
-            Layout.fillWidth: true
+          Item {
+            implicitHeight: usage.implicitHeight
+
+            ClaudeUsage {
+              id: usage
+              anchors.left: parent.left
+              anchors.right: parent.right
+              anchors.top: parent.top
+              anchors.topMargin: 6
+            }
           }
         }
       }
