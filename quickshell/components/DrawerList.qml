@@ -9,11 +9,22 @@ ListView {
   property int maxRows: 6
   property string placeholder: ""
   property bool loading: false
+  // Off to leave Tab / Shift+Tab to an enclosing DrawerTabs (j/k, arrows still move).
+  property bool tabNavigation: true
+  // Item property that identifies a row across updates, so changes animate as
+  // insertions and removals instead of rebuilding the list.
+  property string itemKey: ""
   property real shimmer: 0
   readonly property var selectedItem: currentIndex >= 0 && currentIndex < items.length ? items[currentIndex] : null
   signal activated(var item)
+  // Backspace / Delete on the selected row; with Shift, on every row.
+  signal removeRequested(var item)
+  signal clearRequested()
+  // Shift+Enter on the selected row, when `previewable` (otherwise it activates).
+  property bool previewable: false
+  signal previewRequested(var item)
 
-  model: ScriptModel { values: root.items }
+  model: ScriptModel { values: root.items; objectProp: root.itemKey }
   implicitHeight: root.maxRows * root.rowHeight
   clip: true
   focus: true
@@ -93,10 +104,17 @@ ListView {
   }
 
   Keys.onPressed: event => {
-    if (event.key === Qt.Key_Tab || event.key === Qt.Key_J || event.key === Qt.Key_Down) {
+    if ((event.key === Qt.Key_Backspace || event.key === Qt.Key_Delete) && (event.modifiers & Qt.ShiftModifier)) {
+      if (root.count > 0) root.clearRequested()
+    } else if (event.key === Qt.Key_Backspace || event.key === Qt.Key_Delete) {
+      if (root.selectedItem) root.removeRequested(root.selectedItem)
+    } else if ((root.tabNavigation && event.key === Qt.Key_Tab) || event.key === Qt.Key_J || event.key === Qt.Key_Down) {
       root.move(1)
-    } else if (event.key === Qt.Key_Backtab || event.key === Qt.Key_K || event.key === Qt.Key_Up) {
+    } else if ((root.tabNavigation && event.key === Qt.Key_Backtab) || event.key === Qt.Key_K || event.key === Qt.Key_Up) {
       root.move(-1)
+    } else if (root.previewable && (event.key === Qt.Key_Return || event.key === Qt.Key_Enter)
+               && (event.modifiers & Qt.ShiftModifier)) {
+      if (root.selectedItem) root.previewRequested(root.selectedItem)
     } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
       if (root.selectedItem) root.activated(root.selectedItem)
     } else {

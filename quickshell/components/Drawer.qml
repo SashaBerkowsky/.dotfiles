@@ -50,7 +50,7 @@ PanelWindow {
   WlrLayershell.namespace: "qs-drawer-" + root.name
   WlrLayershell.layer: WlrLayer.Overlay
   WlrLayershell.keyboardFocus: !root.grabsKeyboard || !root.isOpen ? WlrKeyboardFocus.None
-      : DrawerManager.popup ? WlrKeyboardFocus.OnDemand
+      : DrawerManager.popup && !DrawerManager.popup.keepsFocus ? WlrKeyboardFocus.OnDemand
       : WlrKeyboardFocus.Exclusive
 
   implicitWidth: root.panelX + root.drawerWidth + root.flareRadius * 2 + root.panelRightPad

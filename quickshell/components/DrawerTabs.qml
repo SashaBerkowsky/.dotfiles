@@ -7,9 +7,13 @@ import qs.themes
 FocusScope {
   id: root
   property list<string> titles
+  // Optional text after each title, e.g. a count (same order as titles).
+  property var suffixes: []
   property int currentIndex: 0
   property int spacing: 12
   default property alias pages: stack.data
+  // Space above the pages (titles + gap), to size a page against a neighbour.
+  readonly property int pageTop: header.height + root.spacing
 
   implicitHeight: header.height + root.spacing + stack.implicitHeight
 
@@ -54,7 +58,7 @@ FocusScope {
         delegate: SectionTitle {
           required property string modelData
           required property int index
-          text: modelData
+          text: modelData + (root.suffixes[index] ?? "")
           color: index === root.currentIndex ? Theme.fg : Theme.fgDim
           Behavior on color { ColorAnimation { duration: Theme.animNormal } }
 
