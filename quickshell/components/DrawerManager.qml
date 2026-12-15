@@ -35,6 +35,10 @@ Singleton {
   Connections {
     target: Hyprland
     function onFocusedWorkspaceChanged() { root.close() }
+    // Opening the launcher (walker) closes any drawer.
+    function onRawEvent(event) {
+      if (event.name === "openlayer" && event.data.includes("walker")) root.close()
+    }
   }
 
   IpcHandler {
