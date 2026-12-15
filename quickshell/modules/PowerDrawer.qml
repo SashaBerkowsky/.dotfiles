@@ -29,8 +29,8 @@ Scope {
       left: true
     }
 
-    onVisibleChanged: {
-      if (!root.visible)
+    onShownChanged: {
+      if (!root.shown)
         root.selectedIdx = 0
     }
 
@@ -97,7 +97,7 @@ Scope {
               anchors.left: parent.left
               anchors.verticalCenter: parent.verticalCenter
               spacing: 6
-              property color textColor: root.isSelected(index) ? Theme.fg : Theme.fgDim
+              property color textColor: Theme.fg
 
               Behavior on textColor {
                 ColorAnimation { duration: 180 }
@@ -120,6 +120,7 @@ Scope {
               Text {
                 anchors.verticalCenter: parent.verticalCenter
                 font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSize
                 font.weight: Theme.fontWeight
                 font.underline: root.isSelected(index)
                 color: rowContent.textColor

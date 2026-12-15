@@ -33,7 +33,8 @@ PanelWindow {
     }
   }
 
-  visible: root.isOpen || root.progress > 0
+  readonly property bool shown: root.isOpen || root.progress > 0
+  visible: true
   color: "transparent"
   exclusiveZone: 0
   WlrLayershell.namespace: "qs-drawer-" + root.name
@@ -96,6 +97,7 @@ PanelWindow {
     y: -(1 - root.progress) * (root.targetHeight + Theme.shadowSize)
     width: root.drawerWidth + root.flareRadius * 2
     height: root.targetHeight
+    visible: root.shown
 
 
     layer.enabled: true
