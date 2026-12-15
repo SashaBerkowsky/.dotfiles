@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Io
 import QtQuick
 import QtQuick.Layouts
 import qs.services
@@ -77,15 +78,48 @@ FocusScope {
         status: (row.isImage ? Clipboard.size(modelData.size) + " · " : "") + Clipboard.age(modelData.time)
         onClicked: root.copy(modelData)
 
+        // Thumbnail only on the selected row; the row animates its height.
         Image {
+          readonly property bool shown: row.isImage && row.ListView.isCurrentItem
           visible: row.isImage
-          height: row.isImage ? 56 : 0
+          height: shown ? 56 : 0
+          opacity: shown ? 1 : 0
+          Behavior on opacity { NumberAnimation { duration: Theme.animFast } }
           width: Math.min(parent.width, implicitWidth * height / Math.max(1, implicitHeight))
           fillMode: Image.PreserveAspectFit
           asynchronous: true
           cache: false
           sourceSize.height: 112
           source: row.isImage ? "file://" + Clipboard.dir + "/" + modelData.id : ""
+        }
+
+        // The first lines of a text entry, as copied, on the selected row.
+        // Loaded on selection and kept afterwards so the collapse stays smooth.
+        property string snippet: ""
+        FileView {
+          id: snippetFile
+          path: !row.isImage && row.ListView.isCurrentItem ? Clipboard.dir + "/" + row.modelData.id : ""
+          printErrors: false
+          onLoaded: row.snippet = snippetFile.text().slice(0, 1000)
+        }
+
+        Text {
+          readonly property bool shown: !row.isImage && row.ListView.isCurrentItem
+              && (row.snippet.includes("\n") || row.snippet.length > 48)
+          x: 24
+          width: parent.width - 24
+          height: shown ? implicitHeight : 0
+          clip: true
+          opacity: shown ? 1 : 0
+          Behavior on opacity { NumberAnimation { duration: Theme.animFast } }
+          text: row.snippet
+          textFormat: Text.PlainText
+          wrapMode: Text.WrapAnywhere
+          maximumLineCount: 4
+          elide: Text.ElideRight
+          color: Theme.fgMuted
+          font.family: "JetBrainsMono Nerd Font"
+          font.pixelSize: Theme.fontSizeSmall - 1
         }
       }
     }
