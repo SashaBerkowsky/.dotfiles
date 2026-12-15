@@ -24,6 +24,14 @@ Row {
         NumberAnimation { duration: 260; easing.type: Easing.OutCubic }
       }
 
+      MouseArea {
+        anchors.fill: parent
+        anchors.leftMargin: -root.spacing / 2
+        anchors.rightMargin: -root.spacing / 2
+        cursorShape: Qt.PointingHandCursor
+        onClicked: workspace.modelData.activate()
+      }
+
       Rectangle {
         anchors.centerIn: label
         width: root.dotSize
@@ -48,6 +56,7 @@ Row {
         color: root.foreground
         text: workspace.modelData.name ?? workspace.modelData.id
         font.family: Theme.fontFamily
+        font.pixelSize: Theme.fontSize
         font.bold: true
         opacity: workspace.active ? 1 : 0
         scale: workspace.active ? 1 : 0.4
