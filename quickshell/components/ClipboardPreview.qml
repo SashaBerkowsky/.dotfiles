@@ -129,7 +129,7 @@ PanelWindow {
         Text {
           readonly property var details: !root.entry ? []
               : root.isImage ? [root.entry.preview,
-                                image.status === Image.Ready ? image.implicitWidth + "×" + image.implicitHeight : "",
+                                image.status === Image.Ready ? image.sourceSize.width + "×" + image.sourceSize.height : "",
                                 Clipboard.size(root.entry.size)]
               : [root.fullText.split("\n").length + " lines", root.fullText.length + " chars",
                  Clipboard.size(root.entry.size)]
@@ -181,15 +181,15 @@ PanelWindow {
           y: 8
           width: parent.width - 16
           readonly property real scale: image.status !== Image.Ready ? 1
-              : Math.min(1, imageBox.width / image.implicitWidth, root.maxBodyHeight / image.implicitHeight)
-          height: image.status === Image.Ready ? Math.round(image.implicitHeight * imageBox.scale) : 120
+              : Math.min(1, imageBox.width / image.sourceSize.width, root.maxBodyHeight / image.sourceSize.height)
+          height: image.status === Image.Ready ? Math.round(image.sourceSize.height * imageBox.scale) : 120
 
           Image {
             id: image
             anchors.centerIn: parent
-            width: Math.round(implicitWidth * imageBox.scale)
-            height: Math.round(implicitHeight * imageBox.scale)
-            fillMode: Image.PreserveAspectFit
+            // Natural size (sourceSize isn't set), so sizing never feeds back.
+            width: Math.round(sourceSize.width * imageBox.scale)
+            height: Math.round(sourceSize.height * imageBox.scale)
             asynchronous: true
             cache: false
             smooth: true
