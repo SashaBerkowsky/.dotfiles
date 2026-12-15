@@ -30,9 +30,13 @@ Singleton {
     readonly property string fontFamily: "Roboto Condensed"
     readonly property int fontWeight: Font.Medium
     readonly property string iconFontFamily: "Material Symbols Rounded"
+    readonly property int fontSize: 14
+    readonly property int fontSizeSmall: 12
+    readonly property int fontSizeTitle: 16
 
     readonly property int radius:      12
     readonly property int gapsOut:     20 // keep in sync with hyprland gaps_out
+    readonly property int windowRadius: 10 // keep in sync with hyprland rounding
 
     readonly property color shadow:    "#B0000000"
     readonly property int shadowSize:  16

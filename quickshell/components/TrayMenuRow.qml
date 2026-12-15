@@ -72,6 +72,7 @@ MouseArea {
       elide: Text.ElideRight
       font.family: Theme.fontFamily
       font.weight: Theme.fontWeight
+      font.pixelSize: Theme.fontSize
       color: root.textColor
       text: root.text
     }

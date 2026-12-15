@@ -45,6 +45,7 @@ Row {
     visible: root.shown !== null
     anchors.verticalCenter: parent.verticalCenter
     font.family: Theme.iconFontFamily
+    font.pixelSize: Theme.fontSize
     color: root.color
     text: "tv_displays"
   }
@@ -52,6 +53,7 @@ Row {
   Text {
     anchors.verticalCenter: parent.verticalCenter
     font.family: Theme.fontFamily
+    font.pixelSize: Theme.fontSize
     font.weight: root.shown === null ? Font.Bold : Theme.fontWeight
     width: Math.min(implicitWidth, root.maxTitleWidth)
     elide: Text.ElideRight
