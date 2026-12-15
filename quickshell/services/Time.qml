@@ -10,7 +10,7 @@ Singleton {
 
   Process {
     id: dateProc
-    command: ["env", "LC_TIME=C", "date", "+%-I:%M %p"]
+    command: ["env", "LC_TIME=C", "date", "+%a %b %-d  %-I:%M %p"]
     running: true
 
     stdout: StdioCollector {
