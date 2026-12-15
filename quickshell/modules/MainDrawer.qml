@@ -11,18 +11,21 @@ Scope {
     name: "mainDrawer"
     readonly property bool hasTrayItems: SystemTray.items.values.length > 0
     drawerWidth: 600
+    onIsOpenChanged: if (!isOpen) calendar.reset()
     anchors {
       top: true
     }
 
     ColumnLayout
     {
-      anchors.horizontalCenter: parent.horizontalCenter
-      Layout.fillWidth: true
+      anchors.left: parent.left
+      anchors.right: parent.right
       spacing: 8
 
-      Workspaces {
-        foreground: Theme.fg
+      Calendar {
+        id: calendar
+        Layout.alignment: Qt.AlignLeft
+        Layout.fillWidth: false
       }
 
       Rectangle {
