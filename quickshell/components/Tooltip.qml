@@ -57,7 +57,7 @@ Row {
             TooltipManager.toggle(button.modelData.view)
             return
           }
-          DrawerManager.current = ""
+          DrawerManager.close()
           Launcher.launch()
         }
       }

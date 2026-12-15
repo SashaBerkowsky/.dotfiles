@@ -10,7 +10,7 @@ Item {
   property string text
   property string status
   property string trailingIcon
-  property int rowHeight: ListView.view?.rowHeight ?? 36
+  property int rowHeight: ListView.view?.rowHeight ?? Theme.rowHeight
   default property alias extra: extraContainer.data
   signal clicked()
 
@@ -18,7 +18,7 @@ Item {
   height: root.rowHeight + (extraContainer.height > 0 ? extraContainer.height + 8 : 0)
   clip: true
 
-  Behavior on height { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
+  Behavior on height { NumberAnimation { duration: Theme.animFast; easing.type: Easing.OutCubic } }
 
   MouseArea {
     anchors.fill: parent

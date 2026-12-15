@@ -48,7 +48,7 @@ MouseArea {
         menu.open()
       else {
         root.focusOrOpen()
-        DrawerManager.current = ""
+        DrawerManager.close()
       }
     } else if (mouse.button === Qt.RightButton) {
       if (root.modelData.hasMenu)

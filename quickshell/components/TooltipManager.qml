@@ -5,8 +5,7 @@ import QtQuick
 
 Singleton {
   id: root
-  readonly property string drawer: "tooltipDrawer"
-  readonly property bool isOpen: DrawerManager.current === root.drawer
+  readonly property bool isOpen: DrawerManager.current === DrawerManager.tooltip
   property string view: "network"
   property string pendingView: ""
   readonly property string activeView: root.pendingView !== "" ? root.pendingView : root.isOpen ? root.view : ""
@@ -14,7 +13,7 @@ Singleton {
   function toggle(view) {
     if (root.isOpen) {
       root.pendingView = root.view === view ? "" : view
-      DrawerManager.current = ""
+      DrawerManager.close()
       return
     }
     if (root.pendingView !== "") {
@@ -22,7 +21,7 @@ Singleton {
       return
     }
     root.view = view
-    DrawerManager.current = root.drawer
+    DrawerManager.open(DrawerManager.tooltip)
   }
 
   function reopen() {
@@ -31,13 +30,13 @@ Singleton {
     root.pendingView = ""
     if (DrawerManager.current !== "") return
     root.view = view
-    DrawerManager.current = root.drawer
+    DrawerManager.open(DrawerManager.tooltip)
   }
 
   Connections {
     target: DrawerManager
     function onCurrentChanged() {
-      if (DrawerManager.current !== "" && DrawerManager.current !== root.drawer)
+      if (DrawerManager.current !== "" && DrawerManager.current !== DrawerManager.tooltip)
         root.pendingView = ""
     }
   }

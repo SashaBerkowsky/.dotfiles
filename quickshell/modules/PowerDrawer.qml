@@ -4,10 +4,12 @@ import QtQuick
 import qs.components
 import qs.themes
 
-Scope {
+Variants {
+  model: Quickshell.screens
+
   Drawer {
     id: root
-    name: "powerDrawer"
+    name: DrawerManager.power
     drawerWidth: 170
     horizontalPadding: 12
 
@@ -24,12 +26,12 @@ Scope {
       left: true
     }
 
-    onShownChanged: if (!root.shown) list.currentIndex = 0
+    onDrawerClosed: list.currentIndex = 0
 
     function run(action) {
       proc.command = action.cmd
       proc.running = true
-      root.isOpen = false
+      DrawerManager.close()
     }
 
     Process { id: proc }

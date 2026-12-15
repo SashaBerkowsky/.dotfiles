@@ -18,6 +18,9 @@ ColumnLayout {
     }
     scanDelay.stop()
     if (root.adapter?.discovering) root.adapter.discovering = false
+  }
+
+  function reset() {
     list.currentIndex = 0
   }
 

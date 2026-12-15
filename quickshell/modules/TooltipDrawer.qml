@@ -2,10 +2,12 @@ import Quickshell
 import QtQuick
 import qs.components
 
-Scope {
+Variants {
+  model: Quickshell.screens
+
   Drawer {
     id: root
-    name: TooltipManager.drawer
+    name: DrawerManager.tooltip
     drawerWidth: 300
 
     anchors {
@@ -13,7 +15,11 @@ Scope {
       right: true
     }
 
-    onProgressChanged: if (!root.isOpen && root.progress < 0.02) Qt.callLater(TooltipManager.reopen)
+    onDrawerClosed: {
+      network.reset()
+      bluetooth.reset()
+      TooltipManager.reopen()
+    }
 
     FocusScope {
       readonly property bool showBluetooth: TooltipManager.view === "bluetooth"

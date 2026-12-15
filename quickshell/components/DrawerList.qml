@@ -5,7 +5,7 @@ import qs.themes
 ListView {
   id: root
   property var items: []
-  property int rowHeight: 36
+  property int rowHeight: Theme.rowHeight
   property int maxRows: 6
   property string placeholder: ""
   property bool loading: false
@@ -20,9 +20,9 @@ ListView {
   boundsBehavior: Flickable.StopAtBounds
   keyNavigationEnabled: false
 
-  highlight: Rectangle { color: Theme.selection; radius: 6 }
-  highlightMoveDuration: 160
-  highlightResizeDuration: 160
+  highlight: Rectangle { color: Theme.selection; radius: Theme.rowRadius }
+  highlightMoveDuration: Theme.animFast
+  highlightResizeDuration: Theme.animFast
 
   Text {
     parent: root

@@ -42,7 +42,7 @@ Item {
     const shift = event.modifiers & Qt.ShiftModifier
     if (shift && (k === Qt.Key_Return || k === Qt.Key_Enter)) {
       Audio.focusPlayer(Audio.player)
-      DrawerManager.current = ""
+      DrawerManager.close()
     }
     else if (shift && k === Qt.Key_H)
       Audio.cyclePlayer(-1)
@@ -73,8 +73,8 @@ Item {
     radius: 8
     color: Theme.selection
 
-    Behavior on y { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
-    Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
+    Behavior on y { NumberAnimation { duration: Theme.animFast; easing.type: Easing.OutCubic } }
+    Behavior on height { NumberAnimation { duration: Theme.animFast; easing.type: Easing.OutCubic } }
   }
 
   ColumnLayout {

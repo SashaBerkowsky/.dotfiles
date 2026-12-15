@@ -38,6 +38,12 @@ Singleton {
     readonly property int gapsOut:     20 // keep in sync with hyprland gaps_out
     readonly property int windowRadius: 10 // keep in sync with hyprland rounding
 
+    readonly property int rowHeight:   36
+    readonly property int rowRadius:   6
+    readonly property int animFast:    160
+    readonly property int animNormal:  220
+    readonly property int animSlow:    300
+
     readonly property color shadow:    "#B0000000"
     readonly property int shadowSize:  16
     readonly property int shadowOffset: 3

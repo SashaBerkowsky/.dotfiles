@@ -23,6 +23,9 @@ ColumnLayout {
     }
     scanDelay.stop()
     if (Connectivity.wifiDevice) Connectivity.wifiDevice.scannerEnabled = false
+  }
+
+  function reset() {
     root.editing = null
     root.error = ""
     list.currentIndex = 0

@@ -5,13 +5,18 @@ import QtQuick
 import qs.components
 import qs.themes
 
-Scope {
-  Drawer{
+Variants {
+  model: Quickshell.screens
+
+  Drawer {
     id: root
-    name: "mainDrawer"
+    name: DrawerManager.main
     readonly property bool hasTrayItems: SystemTray.items.values.length > 0
-    drawerWidth: 600
-    onIsOpenChanged: if (!isOpen) { calendar.reset(); audio.reset() }
+    drawerWidth: 600 + (calendar.cellSize - 32) * 7
+    onDrawerClosed: {
+      calendar.reset()
+      audio.reset()
+    }
     anchors {
       top: true
     }
@@ -28,16 +33,28 @@ Scope {
 
         Calendar {
           id: calendar
+          targetHeight: side.implicitHeight + side.Layout.topMargin
           Layout.alignment: Qt.AlignTop
           Layout.fillWidth: false
         }
 
-        AudioIsland {
-          id: audio
+        ColumnLayout {
+          id: side
           Layout.fillWidth: true
           Layout.alignment: Qt.AlignTop
           Layout.topMargin: 6
           Layout.rightMargin: 8
+          spacing: 12
+
+          AudioIsland {
+            id: audio
+            Layout.fillWidth: true
+          }
+
+          ClaudeUsage {
+            Layout.topMargin: 6
+            Layout.fillWidth: true
+          }
         }
       }
 

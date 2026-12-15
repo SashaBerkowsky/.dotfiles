@@ -63,7 +63,6 @@ PopupWindow {
     } else {
       if (DrawerManager.popup === root)
         DrawerManager.popup = null
-      root.anchorItem?.QsWindow.window?.refocus?.()
     }
   }
 

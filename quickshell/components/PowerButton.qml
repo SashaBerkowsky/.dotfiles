@@ -3,8 +3,7 @@ import qs.themes
 
 Item {
   id: root
-  property string drawer: "powerDrawer"
-  readonly property bool active: DrawerManager.current === root.drawer
+  readonly property bool active: DrawerManager.current === DrawerManager.power
 
   implicitWidth: glyph.implicitWidth + 12
   implicitHeight: glyph.implicitHeight + 4
@@ -47,6 +46,6 @@ Item {
   MouseArea {
     anchors.fill: parent
     cursorShape: Qt.PointingHandCursor
-    onClicked: DrawerManager.current = root.active ? "" : root.drawer
+    onClicked: DrawerManager.toggle(DrawerManager.power)
   }
 }

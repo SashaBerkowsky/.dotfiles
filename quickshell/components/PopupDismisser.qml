@@ -9,10 +9,10 @@ Variants {
     required property var modelData
     screen: modelData
 
-    visible: DrawerManager.popup !== null
+    visible: DrawerManager.current !== "" || DrawerManager.popup !== null
     color: "transparent"
-    exclusionMode: ExclusionMode.Ignore
-    WlrLayershell.namespace: "qs-popup-dismisser"
+    exclusionMode: ExclusionMode.Normal
+    WlrLayershell.namespace: "qs-focus-guard"
     WlrLayershell.layer: WlrLayer.Top
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
@@ -26,7 +26,13 @@ Variants {
     MouseArea {
       anchors.fill: parent
       acceptedButtons: Qt.AllButtons
-      onPressed: DrawerManager.popup?.close()
+      hoverEnabled: true
+      onPressed: {
+        if (DrawerManager.popup)
+          DrawerManager.popup.close()
+        else
+          DrawerManager.close()
+      }
     }
   }
 }

@@ -1,13 +1,11 @@
 import Quickshell
-import Quickshell.Io
 import Quickshell.Wayland
-import Quickshell.Hyprland
 import QtQuick
 import qs.themes
 
 PanelWindow {
   id: root
-  property bool isOpen: false
+  required property ShellScreen modelData
   property string name: "drawer"
   property int drawerWidth: 320
   property int verticalPadding: 24
@@ -17,7 +15,15 @@ PanelWindow {
   property int radius: Theme.radius
   property bool grabsKeyboard: true
 
+  readonly property bool isOpen: DrawerManager.current === root.name
+      && (DrawerManager.screen === "" || DrawerManager.screen === root.modelData.name)
+  readonly property bool shown: root.isOpen || root.progress > 0
+
+  signal drawerOpened()
+  signal drawerClosed()
+
   readonly property int targetHeight: contentContainer.childrenRect.height + root.verticalPadding
+  property int closedHeight: root.targetHeight
 
   readonly property bool edgeLeft: root.anchors.left && !root.anchors.right
   readonly property bool edgeRight: root.anchors.right && !root.anchors.left
@@ -27,69 +33,30 @@ PanelWindow {
 
   property real progress: root.isOpen ? 1 : 0
   Behavior on progress {
-    NumberAnimation {
-      duration: 300
-      easing.type: Easing.OutCubic
-    }
+    NumberAnimation { duration: Theme.animSlow; easing.type: Easing.OutCubic }
   }
 
-  readonly property bool shown: root.isOpen || root.progress > 0
+  onIsOpenChanged: if (root.isOpen) root.drawerOpened()
+  onShownChanged: {
+    if (root.shown) return
+    root.closedHeight = root.targetHeight
+    Qt.callLater(() => root.drawerClosed())
+  }
+
+  screen: root.modelData
   visible: true
   color: "transparent"
   exclusiveZone: 0
   WlrLayershell.namespace: "qs-drawer-" + root.name
   WlrLayershell.layer: WlrLayer.Overlay
-  property bool refocusing: false
-
-  function refocus() {
-    root.refocusing = true
-    refocusTimer.restart()
-  }
-
-  Timer {
-    id: refocusTimer
-    interval: 30
-    onTriggered: root.refocusing = false
-  }
-
-  WlrLayershell.keyboardFocus: root.grabsKeyboard && root.isOpen && !root.refocusing
-      ? WlrKeyboardFocus.Exclusive
-      : WlrKeyboardFocus.None
+  WlrLayershell.keyboardFocus: !root.grabsKeyboard || !root.isOpen ? WlrKeyboardFocus.None
+      : DrawerManager.popup ? WlrKeyboardFocus.OnDemand
+      : WlrKeyboardFocus.Exclusive
 
   implicitWidth: root.panelX + root.drawerWidth + root.flareRadius * 2 + root.panelRightPad
-  implicitHeight: Math.max(1, root.targetHeight + Theme.shadowSize)
+  implicitHeight: Math.max(1, (root.shown ? root.targetHeight : root.closedHeight) + Theme.shadowSize)
 
   mask: Region { item: panel }
-
-  onIsOpenChanged: {
-    if (!root.isOpen)
-      DrawerManager.popup?.close()
-    if (root.isOpen)
-      DrawerManager.current = root.name
-    else if (DrawerManager.current === root.name)
-      DrawerManager.current = ""
-  }
-
-  Connections {
-    target: DrawerManager
-    function onCurrentChanged() {
-      root.isOpen = DrawerManager.current === root.name
-    }
-  }
-
-  Connections {
-    target: Hyprland
-    function onFocusedWorkspaceChanged() { root.isOpen = false }
-  }
-
-  IpcHandler {
-    id: ipc
-    target: root.name
-
-    function toggle(): void { root.isOpen = !root.isOpen }
-    function open(): void { root.isOpen = true }
-    function close(): void { root.isOpen = false }
-  }
 
   Item {
     id: panel
@@ -121,15 +88,13 @@ PanelWindow {
                            Qt.Key_Meta, Qt.Key_Super_L, Qt.Key_Super_R, Qt.Key_CapsLock]
         if (modifiers.includes(event.key))
           return
-        if (event.key === Qt.Key_Escape && DrawerManager.popup) {
-          if (DrawerManager.popup.closeInnermost)
-            DrawerManager.popup.closeInnermost()
-          else
-            DrawerManager.popup.close()
-          event.accepted = true
-          return
+        const popup = DrawerManager.popup
+        if (event.key === Qt.Key_Escape && popup) {
+          if (popup.closeInnermost) popup.closeInnermost()
+          else popup.close()
+        } else {
+          DrawerManager.close(root.name)
         }
-        root.isOpen = false
         event.accepted = true
       }
       anchors.top: parent.top
