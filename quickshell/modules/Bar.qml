@@ -52,7 +52,14 @@ Scope {
           anchors.centerIn: parent
           color: Theme.fg
         }
+        Tooltip {
+          color: Theme.fg
+          anchors.right: clock.left
+          anchors.rightMargin: 12
+          anchors.verticalCenter: parent.verticalCenter
+        }
         Clock {
+          id: clock
           color: Theme.fg
           anchors.right: parent.right
           anchors.rightMargin: root.horizontalPadding

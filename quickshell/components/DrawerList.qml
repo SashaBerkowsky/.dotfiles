@@ -1,0 +1,107 @@
+import QtQuick
+import Quickshell
+import qs.themes
+
+ListView {
+  id: root
+  property var items: []
+  property int rowHeight: 36
+  property int maxRows: 6
+  property string placeholder: ""
+  property bool loading: false
+  property real shimmer: 0
+  readonly property var selectedItem: currentIndex >= 0 && currentIndex < items.length ? items[currentIndex] : null
+  signal activated(var item)
+
+  model: ScriptModel { values: root.items }
+  implicitHeight: root.maxRows * root.rowHeight
+  clip: true
+  focus: true
+  boundsBehavior: Flickable.StopAtBounds
+  keyNavigationEnabled: false
+
+  highlight: Rectangle { color: Theme.selection; radius: 6 }
+  highlightMoveDuration: 160
+  highlightResizeDuration: 160
+
+  Text {
+    parent: root
+    x: 8
+    height: root.rowHeight
+    verticalAlignment: Text.AlignVCenter
+    visible: root.count === 0 && !root.loading && root.placeholder !== ""
+    text: root.placeholder
+    color: Theme.fgDim
+    font.family: Theme.fontFamily
+    font.weight: Theme.fontWeight
+    font.pixelSize: Theme.fontSize
+  }
+
+  NumberAnimation on shimmer {
+    running: root.loading && root.visible
+    from: 0
+    to: 1
+    duration: 1400
+    loops: Animation.Infinite
+  }
+
+  Column {
+    parent: root
+    y: root.contentHeight - root.contentY
+    width: root.width
+    opacity: root.loading ? 1 : 0
+
+    Behavior on opacity { NumberAnimation { duration: 200 } }
+
+    Repeater {
+      model: Math.max(0, root.maxRows - root.count)
+
+      delegate: Item {
+        required property int index
+        readonly property real pulse: 0.5 + 0.5 * Math.sin((root.shimmer - index * 0.12) * Math.PI * 2)
+
+        width: root.width
+        height: root.rowHeight
+        opacity: 0.25 + 0.35 * pulse
+
+        Rectangle {
+          id: skeletonIcon
+          x: 8
+          anchors.verticalCenter: parent.verticalCenter
+          width: 16
+          height: 16
+          radius: 8
+          color: Theme.bgHighlight
+        }
+
+        Rectangle {
+          anchors.left: skeletonIcon.right
+          anchors.leftMargin: 8
+          anchors.verticalCenter: parent.verticalCenter
+          width: (parent.width - 48) * [0.62, 0.45, 0.7, 0.38, 0.55, 0.48][(root.count + index) % 6]
+          height: 10
+          radius: 5
+          color: Theme.bgHighlight
+        }
+      }
+    }
+  }
+
+  function move(step) {
+    if (root.count > 0)
+      root.currentIndex = (root.currentIndex + step + root.count) % root.count
+  }
+
+  Keys.onPressed: event => {
+    if (event.key === Qt.Key_Tab || event.key === Qt.Key_J || event.key === Qt.Key_Down) {
+      root.move(1)
+    } else if (event.key === Qt.Key_Backtab || event.key === Qt.Key_K || event.key === Qt.Key_Up) {
+      root.move(-1)
+    } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+      if (root.selectedItem) root.activated(root.selectedItem)
+    } else {
+      return
+    }
+    event.accepted = true
+  }
+}

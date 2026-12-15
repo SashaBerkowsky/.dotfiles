@@ -8,6 +8,7 @@ Scope {
   Bar{}
   MainDrawer{}
   PowerDrawer{}
+  TooltipDrawer{}
+  ReloadPopup{}
   PopupDismisser{}
 }
-
