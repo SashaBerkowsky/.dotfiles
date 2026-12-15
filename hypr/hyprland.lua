@@ -32,7 +32,7 @@ hl.monitor({
 -- Set programs that you use
 local browser     = "zen-browser"
 local terminal    = "kitty"
-local fileManager = "dolphin"
+local fileManager = "nautilus"
 local menu        = "walker -m desktopapplications"
 
 
