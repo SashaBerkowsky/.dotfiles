@@ -16,6 +16,7 @@ Variants {
     onDrawerClosed: {
       calendar.reset()
       audio.reset()
+      clipboard.reset()
       side.reset()
     }
     anchors {
@@ -44,11 +45,18 @@ Variants {
           Layout.alignment: Qt.AlignTop
           Layout.rightMargin: 8
           focus: true
-          titles: ["Media", "Claude usage"]
+          titles: ["Media", "Clipboard", "Claude usage"]
+          suffixes: ["", side.currentIndex === 1 && clipboard.count > 0 ? " (" + clipboard.count + ")" : "", ""]
 
           AudioIsland {
             id: audio
             focus: side.currentIndex === 0
+          }
+
+          ClipboardHistory {
+            id: clipboard
+            focus: side.currentIndex === 1
+            targetHeight: calendar.height - side.pageTop
           }
 
           Item {
