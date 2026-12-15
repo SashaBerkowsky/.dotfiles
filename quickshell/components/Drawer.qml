@@ -99,15 +99,13 @@ PanelWindow {
     height: root.targetHeight
     visible: root.shown
 
-
-    layer.enabled: true
-    layer.effect: Shadow {}
-
     DrawerShape {
       anchors.fill: parent
       flareRadius: root.flareRadius
       radius: root.radius
       borderWidth: root.borderWidth
+      layer.enabled: true
+      layer.effect: Shadow {}
     }
 
     MouseArea {
