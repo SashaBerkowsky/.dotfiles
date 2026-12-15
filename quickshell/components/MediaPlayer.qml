@@ -1,0 +1,136 @@
+import QtQuick
+import QtQuick.Layouts
+import Quickshell.Widgets
+import qs.services
+import qs.themes
+
+RowLayout {
+  id: root
+  readonly property var player: Audio.player
+
+  spacing: 12
+
+  Timer {
+    interval: 1000
+    running: root.player?.isPlaying ?? false
+    repeat: true
+    onTriggered: root.player.positionChanged()
+  }
+
+  ClippingRectangle {
+    Layout.preferredWidth: 80
+    Layout.preferredHeight: 80
+    radius: 8
+    color: Theme.bgHighlight
+
+    Text {
+      anchors.centerIn: parent
+      visible: art.status !== Image.Ready
+      text: "music_note"
+      color: Theme.fgDim
+      font.family: Theme.iconFontFamily
+      font.pixelSize: 32
+    }
+
+    Image {
+      id: art
+      anchors.fill: parent
+      source: root.player?.trackArtUrl ?? ""
+      fillMode: Image.PreserveAspectCrop
+      asynchronous: true
+      sourceSize.width: 160
+      sourceSize.height: 160
+    }
+  }
+
+  ColumnLayout {
+    Layout.fillWidth: true
+    spacing: 2
+
+    Text {
+      Layout.fillWidth: true
+      text: root.player?.trackTitle || "Nothing playing"
+      elide: Text.ElideRight
+      color: root.player ? Theme.fg : Theme.fgDim
+      font.family: Theme.fontFamily
+      font.weight: Font.Bold
+      font.pixelSize: Theme.fontSize
+    }
+
+    Text {
+      Layout.fillWidth: true
+      visible: text !== ""
+      text: root.player ? (root.player.trackArtist || root.player.identity || "") : ""
+      elide: Text.ElideRight
+      color: Theme.fgDim
+      font.family: Theme.fontFamily
+      font.weight: Theme.fontWeight
+      font.pixelSize: Theme.fontSizeSmall
+    }
+
+    RowLayout {
+      Layout.fillWidth: true
+      Layout.topMargin: 2
+      spacing: 4
+
+      Repeater {
+        model: [
+          { icon: "skip_previous", action: "previous", enabled: root.player?.canGoPrevious ?? false },
+          { icon: root.player?.isPlaying ? "pause" : "play_arrow", action: "toggle", enabled: root.player?.canTogglePlaying ?? false },
+          { icon: "skip_next", action: "next", enabled: root.player?.canGoNext ?? false }
+        ]
+
+        delegate: Item {
+          id: control
+          required property var modelData
+          implicitWidth: 26
+          implicitHeight: 26
+          opacity: modelData.enabled ? 1 : 0.4
+
+          Rectangle {
+            anchors.fill: parent
+            radius: width / 2
+            color: controlHover.hovered && control.modelData.enabled ? Theme.bgHighlight : "transparent"
+            Behavior on color { ColorAnimation { duration: 120 } }
+          }
+
+          Text {
+            anchors.centerIn: parent
+            text: control.modelData.icon
+            color: Theme.fg
+            font.family: Theme.iconFontFamily
+            font.pixelSize: 20
+          }
+
+          HoverHandler { id: controlHover; cursorShape: Qt.PointingHandCursor }
+          TapHandler {
+            enabled: control.modelData.enabled
+            onTapped: {
+              const p = root.player
+              if (control.modelData.action === "previous") p.previous()
+              else if (control.modelData.action === "next") p.next()
+              else p.togglePlaying()
+            }
+          }
+        }
+      }
+
+      Item { Layout.fillWidth: true }
+
+      Text {
+        visible: !!(root.player?.lengthSupported && root.player.length > 0)
+        text: root.format(root.player?.position ?? 0) + " / " + root.format(root.player?.length ?? 0)
+        color: Theme.fgDim
+        font.family: Theme.fontFamily
+        font.weight: Theme.fontWeight
+        font.pixelSize: Theme.fontSizeSmall
+        font.features: { "tnum": 1 }
+      }
+    }
+  }
+
+  function format(seconds) {
+    const s = Math.max(0, Math.floor(seconds))
+    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0")
+  }
+}
