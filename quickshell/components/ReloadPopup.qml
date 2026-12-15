@@ -9,6 +9,7 @@ PanelWindow {
   property bool failed: false
   property string message: ""
   property bool open: false
+  property bool copied: false
 
   property real progress: root.open ? 1 : 0
   Behavior on progress { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
@@ -52,6 +53,12 @@ PanelWindow {
       Quickshell.inhibitReloadPopup()
       root.show(true, errorString)
     }
+  }
+
+  Timer {
+    id: copiedTimer
+    interval: 1500
+    onTriggered: root.copied = false
   }
 
   Timer {
@@ -101,6 +108,46 @@ PanelWindow {
           font.weight: Font.Bold
           font.pixelSize: Theme.fontSize
         }
+
+        Repeater {
+          model: root.failed ? ["copy", "close"] : ["close"]
+
+          delegate: Item {
+            id: action
+            required property string modelData
+            implicitWidth: 24
+            implicitHeight: 24
+
+            Rectangle {
+              anchors.fill: parent
+              radius: width / 2
+              color: actionHover.hovered ? Theme.bgHighlight : "transparent"
+              Behavior on color { ColorAnimation { duration: 120 } }
+            }
+
+            Text {
+              anchors.centerIn: parent
+              text: action.modelData === "close" ? "close" : root.copied ? "check" : "content_copy"
+              color: actionHover.hovered ? Theme.fg : Theme.fgDim
+              font.family: Theme.iconFontFamily
+              font.pixelSize: 16
+              Behavior on color { ColorAnimation { duration: 120 } }
+            }
+
+            HoverHandler { id: actionHover; cursorShape: Qt.PointingHandCursor }
+            TapHandler {
+              onTapped: {
+                if (action.modelData === "close") {
+                  root.open = false
+                  return
+                }
+                Quickshell.clipboardText = root.message.trim()
+                root.copied = true
+                copiedTimer.restart()
+              }
+            }
+          }
+        }
       }
 
       Text {
@@ -118,10 +165,11 @@ PanelWindow {
       }
     }
 
-    MouseArea {
-      anchors.fill: parent
-      cursorShape: Qt.PointingHandCursor
-      onClicked: root.open = false
+    HoverHandler {
+      onHoveredChanged: {
+        if (hovered) hideTimer.stop()
+        else if (root.open) hideTimer.restart()
+      }
     }
   }
 }
