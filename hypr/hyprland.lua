@@ -291,6 +291,12 @@ hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprshot -m region --clipboa
 hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd("qs ipc call powerDrawer toggle"), {
   description = "Open power drawer menu",
 })
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("qs ipc call tooltip toggle network"), {
+  description = "Toggle network drawer",
+})
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("qs ipc call tooltip toggle bluetooth"), {
+  description = "Toggle bluetooth drawer",
+})
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + h",  hl.dsp.focus({ direction = "left" }))
