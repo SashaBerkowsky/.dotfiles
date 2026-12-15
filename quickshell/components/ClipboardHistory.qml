@@ -16,6 +16,15 @@ FocusScope {
   implicitHeight: root.targetHeight > 0 ? root.targetHeight : column.implicitHeight
   readonly property int count: list.count
   property bool previewOpen: false
+  // True while rows slide after the list changes; rows wait for it before
+  // expanding, or the slide lands them on top of the expanded row.
+  readonly property bool settling: settle.running
+
+  Timer { id: settle; interval: Theme.animNormal + 40 }
+  Connections {
+    target: Clipboard
+    function onEntriesChanged() { settle.restart() }
+  }
 
   onVisibleChanged: if (!root.visible) root.previewOpen = false
 
@@ -80,7 +89,7 @@ FocusScope {
 
         // Thumbnail only on the selected row; the row animates its height.
         Image {
-          readonly property bool shown: row.isImage && row.ListView.isCurrentItem
+          readonly property bool shown: row.isImage && row.ListView.isCurrentItem && !root.settling
           visible: row.isImage
           height: shown ? 56 : 0
           opacity: shown ? 1 : 0
@@ -104,15 +113,16 @@ FocusScope {
         }
 
         Text {
-          readonly property bool shown: !row.isImage && row.ListView.isCurrentItem
-              && (row.snippet.includes("\n") || row.snippet.length > 48)
+          readonly property string trimmed: row.snippet.trim()
+          readonly property bool shown: !row.isImage && row.ListView.isCurrentItem && !root.settling
+              && (trimmed.includes("\n") || trimmed.length > 48)
           x: 24
           width: parent.width - 24
           height: shown ? implicitHeight : 0
           clip: true
           opacity: shown ? 1 : 0
           Behavior on opacity { NumberAnimation { duration: Theme.animFast } }
-          text: row.snippet
+          text: row.snippet.replace(/\s+$/, "")
           textFormat: Text.PlainText
           wrapMode: Text.WrapAnywhere
           maximumLineCount: 4
