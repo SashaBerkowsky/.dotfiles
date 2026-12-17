@@ -1,0 +1,136 @@
+@define-color bg_darker #12120f;   /* dragonBlack1 */
+@define-color bg        #181616;   /* dragonBlack3 */
+@define-color bg_light  #282727;   /* dragonBlack4 */
+@define-color border    #625e5a;   /* dragonBlack6 */
+@define-color fg        #c5c9c5;   /* dragonWhite */
+@define-color fg_dim    #737c73;   /* dragonAsh */
+@define-color selected  #393836;   /* dragonBlack5 */
+@define-color red       #c4746e;   /* dragonRed */
+
+* {
+  all: unset;
+}
+
+popover {
+  background: @bg_light;
+  border: 1px solid @border;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.normal-icons { -gtk-icon-size: 16px; }
+.large-icons  { -gtk-icon-size: 32px; }
+
+scrollbar { opacity: 0; }
+
+.box-wrapper {
+  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.69);
+  background: @bg;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid @border;
+}
+
+.preview-box,
+.elephant-hint,
+.placeholder {
+  color: @fg;
+}
+
+.search-container { border-radius: 6px; }
+
+.input placeholder { color: @fg_dim; }
+
+.input selection { background: @selected; }
+
+.input {
+  caret-color: @fg;
+  background: @bg_light;
+  padding: 10px;
+  border-radius: 6px;
+  color: @fg;
+}
+
+.list { color: @fg; }
+
+.item-box {
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.item-quick-activation {
+  background: @bg_light;
+  color: @fg_dim;
+  border-radius: 5px;
+  padding: 10px;
+}
+
+child:selected .item-box,
+row:selected .item-box {
+  background: @selected;
+}
+
+.item-subtext {
+  font-size: 12px;
+  color: @fg_dim;
+}
+
+.providerlist .item-subtext {
+  font-size: unset;
+  color: @fg_dim;
+}
+
+.item-image-text { font-size: 28px; }
+
+.preview {
+  border: 1px solid @bg_light;
+  border-radius: 6px;
+  color: @fg;
+}
+
+.calc .item-text { font-size: 24px; }
+
+.symbols .item-image { font-size: 24px; }
+
+.todo.done .item-text-box { opacity: 0.25; }
+.todo.urgent { font-size: 24px; }
+.todo.active { font-weight: bold; }
+
+.bluetooth.disconnected { opacity: 0.5; }
+
+.preview .large-icons { -gtk-icon-size: 64px; }
+
+.keybinds {
+  padding-top: 10px;
+  border-top: 1px solid @bg_light;
+  font-size: 12px;
+  color: @fg;
+}
+
+.keybind-button { opacity: 0.5; }
+.keybind-button:hover { opacity: 0.75; }
+
+.keybind-bind {
+  text-transform: lowercase;
+  opacity: 0.35;
+}
+
+.keybind-label {
+  padding: 2px 4px;
+  border-radius: 4px;
+  border: 1px solid @fg_dim;
+}
+
+.error {
+  padding: 10px;
+  background: @red;
+  color: @bg_darker;
+}
+
+:not(.calc).current { font-style: italic; }
+
+.preview-content.archlinuxpkgs,
+.preview-content.dnfpackages,
+.preview-content.aptpackages {
+  font-family: monospace;
+}
