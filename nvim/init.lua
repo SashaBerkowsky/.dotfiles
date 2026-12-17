@@ -18,6 +18,16 @@ vim.api.nvim_create_autocmd("TermOpen", {
     end
 })
 
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+    desc = "Reload buffers changed outside nvim",
+    group = vim.api.nvim_create_augroup("custom-checktime", { clear = true }),
+    callback = function()
+        if vim.fn.mode() ~= "c" then
+            vim.cmd("checktime")
+        end
+    end
+})
+
 vim.keymap.set("n", "<leader>st", function()
     vim.cmd.vnew()
     vim.cmd.term()
