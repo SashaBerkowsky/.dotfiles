@@ -5,27 +5,27 @@ import QtQuick
 Singleton {
     id: root
 
-    // Backgrounds (Sumi Ink)
-    readonly property color bgDarker:  "#16161D" // sumiInk0 (bar / deep background)
-    readonly property color bg:        "#1F1F28" // sumiInk3 (main surface)
-    readonly property color bgLight:   "#2A2A37" // sumiInk4 (cards / popups)
-    readonly property color bgHighlight: "#363646" // sumiInk5 (hover / active)
-    readonly property color border:    "#54546D" // sumiInk6 (subtle borders)
+    // Backgrounds (Dragon Black)
+    readonly property color bgDarker:  "#12120f" // dragonBlack1 (bar / deep background)
+    readonly property color bg:        "#181616" // dragonBlack3 (main surface)
+    readonly property color bgLight:   "#282727" // dragonBlack4 (cards / popups)
+    readonly property color bgHighlight: "#393836" // dragonBlack5 (hover / active)
+    readonly property color border:    "#625e5a" // dragonBlack6 (subtle borders)
 
-    // Foregrounds (Fuji)
-    readonly property color fg:        "#DCD7BA" // fujiWhite (primary text)
+    // Foregrounds (Dragon White / Ash)
+    readonly property color fg:        "#c5c9c5" // dragonWhite (primary text)
     readonly property color fgMuted:   "#C8C093" // oldWhite (secondary text)
-    readonly property color fgDim:     "#727169" // fujiGray (inactive / comments)
+    readonly property color fgDim:     "#737c73" // dragonAsh (inactive / comments)
 
-    // Selection & Accents (Wave / Crystal / Carp)
-    readonly property color selection: "#2D4F67" // waveBlue2
-    readonly property color blue:      "#7E9CD8" // crystalBlue (primary accent)
-    readonly property color cyan:      "#7AA89F" // waveAqua2
-    readonly property color green:     "#98BB6C" // springGreen
-    readonly property color yellow:    "#E6C384" // carpYellow
-    readonly property color orange:    "#FFA066" // surimiOrange
-    readonly property color red:       "#E46876" // waveRed
-    readonly property color purple:    "#957FB8" // oniViolet
+    // Selection & Accents (Dragon)
+    readonly property color selection: "#393836" // dragonBlack5
+    readonly property color blue:      "#8ba4b0" // dragonBlue2 (primary accent)
+    readonly property color cyan:      "#8ea4a2" // dragonAqua
+    readonly property color green:     "#87a987" // dragonGreen
+    readonly property color yellow:    "#c4b28a" // dragonYellow
+    readonly property color orange:    "#b6927b" // dragonOrange
+    readonly property color red:       "#c4746e" // dragonRed
+    readonly property color purple:    "#8992a7" // dragonViolet
 
     readonly property string fontFamily: "Roboto Condensed"
     readonly property int fontWeight: Font.Medium
