@@ -1,26 +1,26 @@
--- Kanagawa palette, kept in sync with quickshell/themes/Theme.qml
+-- Kanagawa Dragon palette, kept in sync with quickshell/themes/Theme.qml
 
 local M = {}
 
 M.colors = {
-    bgDarker    = "16161D", -- sumiInk0
-    bg          = "1F1F28", -- sumiInk3
-    bgLight     = "2A2A37", -- sumiInk4
-    bgHighlight = "363646", -- sumiInk5
-    border      = "54546D", -- sumiInk6
+    bgDarker    = "12120f", -- dragonBlack1
+    bg          = "181616", -- dragonBlack3
+    bgLight     = "282727", -- dragonBlack4
+    bgHighlight = "393836", -- dragonBlack5
+    border      = "625e5a", -- dragonBlack6
 
-    fg          = "DCD7BA", -- fujiWhite
+    fg          = "c5c9c5", -- dragonWhite
     fgMuted     = "C8C093", -- oldWhite
-    fgDim       = "727169", -- fujiGray
+    fgDim       = "737c73", -- dragonAsh
 
-    selection   = "2D4F67", -- waveBlue2
-    blue        = "7E9CD8", -- crystalBlue
-    cyan        = "7AA89F", -- waveAqua2
-    green       = "98BB6C", -- springGreen
-    yellow      = "E6C384", -- carpYellow
-    orange      = "FFA066", -- surimiOrange
-    red         = "E46876", -- waveRed
-    purple      = "957FB8", -- oniViolet
+    selection   = "393836", -- dragonBlack5
+    blue        = "8ba4b0", -- dragonBlue2
+    cyan        = "8ea4a2", -- dragonAqua
+    green       = "87a987", -- dragonGreen
+    yellow      = "c4b28a", -- dragonYellow
+    orange      = "b6927b", -- dragonOrange
+    red         = "c4746e", -- dragonRed
+    purple      = "8992a7", -- dragonViolet
 }
 
 -- Hyprland colour string from a palette hex and an alpha byte ("ff" = opaque).
