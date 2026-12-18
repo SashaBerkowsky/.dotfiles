@@ -6,6 +6,8 @@ Item {
   id: root
   required property int index
   property string icon
+  // Image shown in place of `icon` (e.g. an app icon), when set.
+  property string image: ""
   property bool iconFilled: false
   property string text
   property string status
@@ -20,11 +22,23 @@ Item {
 
   Behavior on height { NumberAnimation { duration: Theme.animFast; easing.type: Easing.OutCubic } }
 
+  // Hovering selects the row, but only when the pointer moved: rows that slide
+  // under a still pointer (one expanding or collapsing) keep the selection.
+  function hoverSelect() {
+    const view = root.ListView.view
+    const p = mouse.mapToGlobal(mouse.mouseX, mouse.mouseY)
+    if (Math.abs(p.x - view.lastHover.x) < 1 && Math.abs(p.y - view.lastHover.y) < 1) return
+    view.lastHover = p
+    view.currentIndex = root.index
+  }
+
   MouseArea {
+    id: mouse
     anchors.fill: parent
     hoverEnabled: true
     cursorShape: Qt.PointingHandCursor
-    onEntered: root.ListView.view.currentIndex = root.index
+    onEntered: root.hoverSelect()
+    onPositionChanged: root.hoverSelect()
     onClicked: {
       root.ListView.view.currentIndex = root.index
       root.clicked()
@@ -40,7 +54,19 @@ Item {
     height: root.rowHeight
     spacing: 8
 
+    Image {
+      id: image
+      visible: root.image !== "" && status !== Image.Error
+      Layout.preferredWidth: 16
+      Layout.preferredHeight: 16
+      source: root.image
+      sourceSize.width: 32
+      sourceSize.height: 32
+      asynchronous: true
+    }
+
     Text {
+      visible: !image.visible
       text: root.icon
       color: Theme.fg
       font.family: Theme.iconFontFamily

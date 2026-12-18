@@ -15,6 +15,8 @@ ListView {
   // insertions and removals instead of rebuilding the list.
   property string itemKey: ""
   property real shimmer: 0
+  // Last pointer position (global) that selected a row by hovering.
+  property point lastHover: Qt.point(-1, -1)
   readonly property var selectedItem: currentIndex >= 0 && currentIndex < items.length ? items[currentIndex] : null
   signal activated(var item)
   // Backspace / Delete on the selected row; with Shift, on every row.
