@@ -8,7 +8,8 @@ Variants {
   Drawer {
     id: root
     name: DrawerManager.tooltip
-    drawerWidth: 300
+    // Views switch by closing and reopening, so the width never changes while shown.
+    drawerWidth: TooltipManager.view === "notifications" ? 360 : 300
 
     anchors {
       top: true
@@ -18,22 +19,26 @@ Variants {
     onDrawerClosed: {
       network.reset()
       bluetooth.reset()
+      notifications.reset()
       TooltipManager.reopen()
     }
 
     FocusScope {
-      readonly property bool showBluetooth: TooltipManager.view === "bluetooth"
+      readonly property string view: TooltipManager.view === "bluetooth" || TooltipManager.view === "notifications"
+          ? TooltipManager.view : "network"
 
       anchors.left: parent.left
       anchors.right: parent.right
-      height: showBluetooth ? bluetooth.implicitHeight : network.implicitHeight
+      height: view === "bluetooth" ? bluetooth.implicitHeight
+          : view === "notifications" ? notifications.implicitHeight
+          : network.implicitHeight
       focus: true
 
       FocusScope {
         anchors.left: parent.left
         anchors.right: parent.right
         height: network.implicitHeight
-        visible: !parent.showBluetooth
+        visible: parent.view === "network"
         focus: visible
 
         NetworkDrawerContent {
@@ -48,13 +53,29 @@ Variants {
         anchors.left: parent.left
         anchors.right: parent.right
         height: bluetooth.implicitHeight
-        visible: parent.showBluetooth
+        visible: parent.view === "bluetooth"
         focus: visible
 
         BluetoothDrawerContent {
           id: bluetooth
           anchors.left: parent.left
           anchors.right: parent.right
+          active: root.isOpen && parent.visible
+        }
+      }
+
+      FocusScope {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: notifications.implicitHeight
+        visible: parent.view === "notifications"
+        focus: visible
+
+        NotificationsDrawerContent {
+          id: notifications
+          anchors.left: parent.left
+          anchors.right: parent.right
+          focus: true
           active: root.isOpen && parent.visible
         }
       }

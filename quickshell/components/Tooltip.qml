@@ -15,7 +15,8 @@ Row {
     model: [
       { view: "search", icon: "search" },
       { view: "bluetooth", icon: Connectivity.bluetoothIcon },
-      { view: "network", icon: Connectivity.networkIcon }
+      { view: "network", icon: Connectivity.networkIcon },
+      { view: "notifications", icon: Notifications.icon }
     ]
 
     delegate: Item {
