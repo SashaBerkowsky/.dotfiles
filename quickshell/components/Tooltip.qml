@@ -8,6 +8,9 @@ Row {
 
   spacing: 2
 
+  MicIndicator {}
+  ScreenShareIndicator {}
+
   Repeater {
     model: [
       { view: "search", icon: "search" },
