@@ -70,6 +70,14 @@ hl.layer_rule({
     no_anim = true,
 })
 
+-- Walker's layer covers the whole screen with its box in the middle, so popin
+-- scales it from the center (a slide would move the whole screen-sized layer).
+hl.layer_rule({
+    name  = "popin-walker",
+    match = { namespace = "^walker$" },
+    animation = "popin 90%",
+})
+
 -- Ref https://wiki.hypr.land/configuring/core/rules/workspace-rules/
 -- "Smart gaps" / "No gaps when only"
 -- uncomment all if you wish to use that.
