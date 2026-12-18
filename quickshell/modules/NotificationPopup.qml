@@ -258,7 +258,7 @@ PanelWindow {
               Layout.preferredWidth: 40
               Layout.preferredHeight: 40
               visible: Notifications.hasImage(card.n) && status === Image.Ready
-              source: card.n.image
+              source: Notifications.hasImage(card.n) ? card.n.image : ""
               sourceSize.width: 80
               sourceSize.height: 80
               fillMode: Image.PreserveAspectCrop

@@ -97,10 +97,12 @@ Singleton {
   }
 
   // Icon for `n` as an image source ("" if none is found): the service it is
-  // from, else its app_icon (a theme name or a path), else its desktop entry's.
+  // from, else its app_icon (a theme name or a path), else an icon sent as its
+  // image (libnotify and notify-send -i do that), else its desktop entry's.
   function appIcon(n) {
+    const sentIcon = n.image.startsWith("image://icon/") ? n.image.slice("image://icon/".length) : ""
     return root.iconPath((root.service(n)?.icons ?? [])
-        .concat([n.appIcon, root.desktopEntry(n)?.icon ?? ""]))
+        .concat([n.appIcon, sentIcon, root.desktopEntry(n)?.icon ?? ""]))
   }
 
   // An image that is more than the app icon again (e.g. a sender's avatar).
@@ -118,15 +120,17 @@ Singleton {
     return Array.from(n.actions).filter(a => a.identifier !== "default" && a.identifier !== "inline-reply")
   }
 
-  // Opens what `n` is about and removes it: runs its default (or Open / View /
-  // Show) action, then focuses the app's window, or launches the app.
+  // Opens what `n` is about and removes it: runs its default action (else an
+  // Open / View / Show / Browse one, else its only one) and focuses the app's
+  // window; with no action to run, launches the app if it has no window.
   function activate(n) {
     const all = Array.from(n.actions).filter(a => a.identifier !== "inline-reply")
     const action = all.find(a => a.identifier === "default")
-        ?? all.find(a => /^(open|view|show)/i.test(a.text))
+        ?? all.find(a => /^(open|view|show|browse)/i.test(a.text))
+        ?? (all.length === 1 ? all[0] : null)
     const resident = n.resident
     const entry = root.desktopEntry(n)
-    focuser.entry = entry
+    focuser.entry = action ? null : entry
     focuser.command = [Quickshell.shellPath("scripts/find-window.sh"), "",
         n.desktopEntry, entry?.startupClass ?? "", entry?.id ?? "", n.appName]
     focuser.running = true
