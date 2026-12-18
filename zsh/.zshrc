@@ -112,5 +112,7 @@ bindkey -v
 DOTFILES=$HOME/.dotfiles
 #export PATH="$HOME/.cabal/bin:$HOME/.ghcup/bin:$PATH"
 export PATH="$HOME/.ghcup/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+typeset -U path  # drop duplicates when a shell starts inside another
 export HYPRSHOT_DIR="$HOME/screenshots"
 
