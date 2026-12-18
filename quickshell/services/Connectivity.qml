@@ -3,6 +3,7 @@ pragma Singleton
 import Quickshell
 import Quickshell.Networking
 import Quickshell.Bluetooth
+import Quickshell.Io
 import QtQuick
 
 Singleton {
@@ -72,6 +73,21 @@ Singleton {
       "printer": "print",
     }
     return map[icon] ?? "bluetooth"
+  }
+
+  function toggleWifi() {
+    Networking.wifiEnabled = !Networking.wifiEnabled
+  }
+
+  function toggleBluetooth() {
+    if (!root.adapter) return
+    root.adapter.enabled = !root.adapter.enabled
+  }
+
+  IpcHandler {
+    target: "connectivity"
+    function toggleWifi(): void { root.toggleWifi() }
+    function toggleBluetooth(): void { root.toggleBluetooth() }
   }
 
   function isSecured(network) {
