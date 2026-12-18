@@ -29,6 +29,18 @@ hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("qs ipc call tooltip toggle n
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("qs ipc call tooltip toggle bluetooth"), {
   description = "Toggle bluetooth drawer",
 })
+hl.bind(mainMod .. " + SHIFT + CTRL + N", hl.dsp.exec_cmd("qs ipc call connectivity toggleWifi"), {
+  description = "Toggle Wi-Fi on/off",
+})
+hl.bind(mainMod .. " + SHIFT + CTRL + B", hl.dsp.exec_cmd("qs ipc call connectivity toggleBluetooth"), {
+  description = "Toggle Bluetooth on/off",
+})
+hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("qs ipc call tooltip toggle notifications"), {
+  description = "Toggle notifications drawer",
+})
+hl.bind(mainMod .. " + SHIFT + CTRL + M", hl.dsp.exec_cmd("qs ipc call notifications toggle"), {
+  description = "Toggle notification popups (do not disturb)",
+})
 
 -- Move focus with mainMod + hjkl
 hl.bind(mainMod .. " + h",  hl.dsp.focus({ direction = "left" }))
