@@ -6,7 +6,7 @@ hl.config({
     input = {
         kb_layout = "us",
         kb_variant = "altgr-intl",
-        kb_options = "",
+        kb_options = "ctrl:rctrl_ralt", -- Right Ctrl acts as Alt, so it works as mainMod too
         kb_rules   = "",
 
         follow_mouse = 1,
