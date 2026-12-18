@@ -40,21 +40,24 @@ Row {
         Behavior on color { ColorAnimation { duration: 180 } }
       }
 
+      // Full underline while active; a fainter one on hover hints at the click.
       Rectangle {
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
         height: 2
         radius: 1
-        width: button.active ? glyph.implicitWidth : 0
-        color: glyph.color
-        opacity: button.active ? 1 : 0
+        width: button.active || mouse.containsMouse ? glyph.implicitWidth : 0
+        color: button.active ? glyph.color : Theme.blue
+        opacity: button.active ? 1 : mouse.containsMouse ? 0.45 : 0
 
         Behavior on width { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
         Behavior on opacity { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
       }
 
       MouseArea {
+        id: mouse
         anchors.fill: parent
+        hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: {
           if (!button.isSearch) {
