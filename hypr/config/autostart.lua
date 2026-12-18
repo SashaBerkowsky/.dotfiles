@@ -11,6 +11,7 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("walker --gapplication-service")
     hl.exec_cmd("qs")
+    hl.exec_cmd("udiskie --automount --notify") -- mounts USB drives and notifies through qs
     hl.exec_cmd("sleep 3 && arch-update --tray")
 --   hl.exec_cmd("kitty")
 --   hl.exec_cmd("nm-applet")
