@@ -17,6 +17,9 @@ hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(default.menu))
 hl.bind(mainMod .. " + O", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + V", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("qs ipc call mainDrawer toggle"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("walker -m menus:wallpapers"), {
+  description = "Pick a wallpaper",
+})
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"), {
   description = "Screenshot selected region to clipboard",
 })
