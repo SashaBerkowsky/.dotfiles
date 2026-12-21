@@ -24,6 +24,9 @@ Singleton {
   // Set by a popup's Reply button: the drawer opens with this one's reply box.
   property var replyTarget: null
   property real now: Date.now()
+  // Milliseconds a popup stays up before it closes by itself (it stays in the
+  // drawer). An app can ask for less, never more; critical ones stay up.
+  property int popupTimeout: 2000
 
   readonly property string icon: !root.enabled ? "notifications_off"
       : root.unread > 0 ? "notifications_unread"
@@ -152,7 +155,8 @@ Singleton {
   // Milliseconds a popup stays up; 0 keeps it until it is closed.
   function timeout(n) {
     if (root.isCritical(n)) return 0
-    return n.expireTimeout > 0 ? n.expireTimeout * 1000 : 5000
+    const requested = n.expireTimeout > 0 ? n.expireTimeout * 1000 : root.popupTimeout
+    return Math.min(requested, root.popupTimeout)
   }
 
   function age(n) {
