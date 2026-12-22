@@ -66,14 +66,60 @@ RowLayout {
     Layout.fillWidth: true
     spacing: 2
 
-    Text {
+    // Track title: scrolls in a loop when it's too wide to fit.
+    Item {
+      id: titleBox
+      readonly property real gap: 40
+      readonly property real speed: 40 // px per second
+      readonly property bool overflowing: title.implicitWidth > width
+
       Layout.fillWidth: true
-      text: root.player?.trackTitle || "Nothing playing"
-      elide: Text.ElideRight
-      color: root.player ? Theme.fg : Theme.fgDim
-      font.family: Theme.fontFamily
-      font.weight: Font.Bold
-      font.pixelSize: Theme.fontSize
+      implicitWidth: title.implicitWidth
+      implicitHeight: title.implicitHeight
+      clip: true
+
+      Row {
+        id: marquee
+        spacing: titleBox.gap
+
+        Text {
+          id: title
+          text: root.player?.trackTitle || "Nothing playing"
+          onTextChanged: titleBox.resetScroll()
+          color: root.player ? Theme.fg : Theme.fgDim
+          font.family: Theme.fontFamily
+          font.weight: Font.Bold
+          font.pixelSize: Theme.fontSize
+        }
+
+        Text {
+          visible: titleBox.overflowing
+          text: title.text
+          color: title.color
+          font: title.font
+        }
+      }
+
+      SequentialAnimation {
+        id: scroll
+        running: titleBox.overflowing && titleBox.visible
+        loops: Animation.Infinite
+        onRunningChanged: if (!running) marquee.x = 0
+
+        PauseAnimation { duration: 1500 }
+        NumberAnimation {
+          target: marquee
+          property: "x"
+          from: 0
+          to: -(title.implicitWidth + titleBox.gap)
+          duration: (title.implicitWidth + titleBox.gap) / titleBox.speed * 1000
+        }
+      }
+
+      function resetScroll() {
+        marquee.x = 0
+        if (scroll.running) scroll.restart()
+      }
     }
 
     Text {
