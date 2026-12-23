@@ -43,6 +43,21 @@ hl.window_rule({
     border_size = 0,
 })
 
+-- Moving a window to another workspace drops its fullscreen, and the rule above
+-- only applies when WoW opens, so put it back once the move has settled.
+local wowRefullscreenTimer
+hl.on("window.move_to_workspace", function(moved)
+    if not moved or moved.title ~= "World of Warcraft" then return end
+    local address = moved.address
+    wowRefullscreenTimer = hl.timer(function()
+        for _, w in ipairs(hl.get_windows()) do
+            if w.address == address and w.fullscreen ~= 2 then
+                hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen", window = w }))
+            end
+        end
+    end, { timeout = 100, type = "oneshot" })
+end)
+
 -- Tearing and NVIDIA support
 -- See https://wiki.hypr.land/configuring/extra/tearing/
 hl.config({
