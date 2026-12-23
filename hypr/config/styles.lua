@@ -51,6 +51,7 @@ hl.config({
 hl.config({
     dwindle = {
         preserve_split = true, -- You probably want this
+        force_split    = 2,    -- 0 = follow mouse, 1 = always left/top, 2 = always right/bottom
     },
 })
 
